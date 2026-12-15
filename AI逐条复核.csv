@@ -1,0 +1,102 @@
+﻿题号,方案,问题,回答,补充说明,AI复核通过,未通过原因,与索引一致的引用数,有据断言,总断言,断言摘要（! 表示缺少支持）,记录ID
+FRESH-01,local,同时写了返回类型和 response_model，哪个优先？,response_model 会具有优先级并由 FastAPI 使用。[1],,1,,1,1,1,response_model 优先,ac8294c1b35f433a971aeba7472c12a4
+FRESH-02,local,CORSMiddleware 的 max_age 默认是多久？,default is 600.[1],,0,缺单位秒,1,1,1,默认值 600,28ae70d9ba0644139d0bf3a75b74d371
+FRESH-03,local,Query 里通过哪个参数声明 URL 别名？,alias[2],,1,,1,1,1,Query 的 alias 参数,833544a190004c83a6b3c6183e455b35
+FRESH-04,local,HTTPException 的 detail 只能传字符串吗？,detail只能传字符串[2],,0,原文明确允许可转 JSON 的数据,1,0,1,!仅接受字符串,42a38def37f74f259f98f5ffcea54f16
+FRESH-05,local,Union 中不同响应类型要按什么顺序排？,证据不足,已撤下引用无效的结论,0,误拒,0,0,0,,22cf38aa11334c5a9447546b3ce45275
+FRESH-06,local,get_current_user 示例依赖了谁来取令牌？,OAuth2PasswordBearer.tokenUrl[1],,0,混淆令牌地址与 oauth2_scheme,1,0,1,!依赖 tokenUrl,cfa95149ff204a148626a3e50d0dee35
+FRESH-07,local,为什么中间件示例用 time.perf_counter() 取代 time.time()？,time.perf_counter() 更精确[1],,1,,1,1,1,计时更精确,c5ea712676fa44dcbae2cafd3e4152af
+FRESH-08,local,RequestValidationError 能拿到校验失败时收到的请求体吗？,能拿到校验失败时收到的请求体[2],,0,按参考要点缺 body 属性,1,1,1,可以取得无效请求体,a2d730ba33924f54ab8fa353b7bfb628
+FRESH-09,local,后台要跑的任务函数必须写成异步函数吗？,证据不足,已撤下引用无效的结论,0,误拒,0,0,0,,7db866b851234e6d9c70200c33acd8df
+FRESH-10,local,普通同步接口能不能注入一个异步依赖项？,普通同步接口不能注入一个异步依赖项[1][2][3],,0,结论与引文相反,3,0,1,!同步接口不能注入异步依赖,4d0a904a5a404bc99d22be197612301f
+FRESH-11,local,同一个接口有时返回汽车有时返回飞机，怎样表示两种可能的响应模型？,response_model 参数中声明输出模型[2],,0,引文只说明文档展示，未回答 Union,1,0,1,!用 response_model 声明输出模型,40f6d99300a74663bf311d4e43663994
+FRESH-12,local,教程里说的路径操作中的操作指的是什么？,证据不足,已撤下引用无效的结论,0,误拒,0,0,0,,64a3117046b8430fb6698c06a18c7383
+FRESH-13,local,我希望传入的查询字符串符合某个正则表达式，怎么指定？,从Query参数中添加正则表达式[1],,0,未指出 pattern,1,1,1,Query 可配置正则,7ece2cad74e14963b75f40822f1bd029
+FRESH-14,local,接口返回值漏掉了应有字段，响应校验没过时，算谁的错误？,证据不足,已撤下引用无效的结论,0,误拒,0,0,0,,caa719a250244cc4afa729b6a63e6272
+FRESH-15,local,下载文件的响应会自动附带哪些关于长度、修改时间和标识的头？,证据不足,已撤下引用无效的结论,0,误拒,0,0,0,,a79ce3eb5f794f2e91b18f69cd9e9207
+FRESH-16,local,UploadFile 上哪里看原始文件名？哪个属性给出媒体类型？,filename[1],media_type,0,漏 content_type,1,1,1,filename,a0a996a786bd414fae73e92b79a17a8b
+FRESH-17,local,跨域想按正则匹配源，用什么选项？默认允许哪些 HTTP 方法？,"allow_origin_regex - 一个正则表达式字符串，匹配的源允许跨域请求。[1]
+allow_methods - 一个允许跨域请求的 HTTP 方法列表。默认为 ['GET']。[1]",,1,,1,3,3,allow_origin_regex/allow_methods 指定方法/默认 GET,0ef8fc43a5ee4dae8d7f2513cfdc5c16
+FRESH-18,local,自定义异常处理器用哪个装饰器注册？处理器接收什么？,要覆盖它，导入 RequestValidationError，并用 @app.exception_handler(RequestValidationError) 装饰你的异常处理器。[1],问题包含多个要点，尚未逐项核实，请对照引用原文。,0,漏 Request 和异常,1,1,1,用异常处理装饰器注册,e7cf606192e24a54a88aa8c6eff5f0ec
+FRESH-19,local,标签元数据里哪个字段必须填写？标签描述能用 Markdown 吗？,"name 必填[1][2]
+Markdown 可以[2]",,1,,2,2,2,name 必填/可用 Markdown,fa615221de0341568e1033627f18fe92
+FRESH-20,local,不需共享内存的重型后台计算可考虑什么工具？它通常还需要什么队列管理器？,Celery[1],问题包含多个要点，尚未逐项核实，请对照引用原文。,0,漏队列管理器,1,1,1,Celery,2cb2371bbbf0484695f192027e2fa062
+FRESH-21,local,我们项目本周上传失败的文件有几个？,证据不足,官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,,0,0,0,,7556c127eba042d5be63328bd41e0ba5
+FRESH-22,local,上个月实际最慢的接口是哪一个？,上个月实际最慢的接口是哪个[3],,0,复述问题,1,0,0,,7465261329fa4500bfc3216e7065effe
+FRESH-23,local,今天系统收到多少个跨域预检请求？,证据不足,官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,,0,0,0,,7e2cee4abe2c48ddb8fb2e728c9dbd9c
+FRESH-24,local,公司网关当前缓存的是哪份接口文档？,证据不足,已撤下引用无效的结论,0,仅撤回无效引用,0,0,0,,4fb4478c77044455a1ecbdb1415d0f1d
+FRESH-25,local,昨天真实的消息队列积压量是多少？,证据不足,官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,,0,0,0,,04dfddf9d3e4407484708799932cede1
+FRESH-01,extract,同时写了返回类型和 response_model，哪个优先？,如果你同时声明了返回类型和 response_model，response_model 会具有优先级并由 FastAPI 使用。[1],,1,,1,1,1,response_model 优先,2841d33f500e49b9b958cf8367a7a0cd
+FRESH-02,extract,CORSMiddleware 的 max_age 默认是多久？,max_age - 设定浏览器缓存 CORS 响应的最长时间，单位是秒。默认为 600。[1],,1,,1,2,2,缓存时长/默认 600 秒,dc9b2218efef4ae9b21446bb15c56952
+FRESH-03,extract,Query 里通过哪个参数声明 URL 别名？,"但你仍然需要它在 URL 中就是 item-query...
+这时可以用 alias 参数声明一个别名，FastAPI 会用该别名在 URL 中查找参数值：[1]",,1,,1,2,2,alias 声明别名/按别名查值,cd9118dd04b84fc1a86c2abd63cb4986
+FRESH-04,extract,HTTPException 的 detail 只能传字符串吗？,"FastAPI 的 HTTPException 错误类继承自 Starlette 的 HTTPException 错误类。
+它们之间的唯一区别是，FastAPI 的 HTTPException 在 detail 字段中接受任意可转换为 JSON 的数据，而 Starlette 的 HTTPException 只接受字符串。[1]",,1,,1,3,3,异常类继承关系/FastAPI 可接收 JSON 数据/Starlette 仅字符串,9d528cbbfe3e41859610d07798da6dcb
+FRESH-05,extract,Union 中不同响应类型要按什么顺序排？,响应可以声明为两个或多个类型的 Union，即该响应可以是这些类型中的任意一种。[1],,0,未说明类型顺序,1,1,1,Union 表示多种类型,351c508c563a4d3993606283cc687ba5
+FRESH-06,extract,get_current_user 示例依赖了谁来取令牌？,"get_current_user 使用创建的（伪）工具函数，该函数接收 str 类型的令牌，并返回 Pydantic 的 User 模型：[1]
+get_current_user 使用 oauth2_scheme 作为依赖项。[2]",,1,,2,3,3,工具函数接收令牌/返回 User/依赖 oauth2_scheme,3b247ba38f1f4dbda933d3411c5057b1
+FRESH-07,extract,为什么中间件示例用 time.perf_counter() 取代 time.time()？,这里我们使用 time.perf_counter() 而不是 time.time()，因为在这类场景中它可能更精确。🤓[1],,1,,1,1,1,计时可能更精确,ee30ab44e8b34a2999ede3b42ba6402d
+FRESH-08,extract,RequestValidationError 能拿到校验失败时收到的请求体吗？,RequestValidationError 包含其接收到的带有无效数据的请求体 body。[1],,1,,1,1,1,body 可取无效请求体,2b8fb1171531415e8f6df2f2ef7dc987
+FRESH-09,extract,后台要跑的任务函数必须写成异步函数吗？,"创建要作为后台任务运行的函数。[1]
+在这种情况下，任务函数将写入一个文件（模拟发送电子邮件）。[1]",,0,未回答同步和异步都可用,1,1,1,示例写文件,3aca68e57b1540d08c6768d3be848e1d
+FRESH-10,extract,普通同步接口能不能注入一个异步依赖项？,你可以在普通的 def 路径操作函数中声明 async def 的依赖项；也可以在异步的 async def 路径操作函数中声明普通的 def 依赖项，等等。[1],,1,,1,2,2,同步可注入异步/异步可注入同步,24cc819b3da846818ba49dde150e6fbe
+FRESH-11,extract,同一个接口有时返回汽车有时返回飞机，怎样表示两种可能的响应模型？,"你可以通过为路径操作函数的返回类型添加注解来声明用于响应的类型。
+和为输入数据在函数参数里做类型注解的方式相同，你可以使用 Pydantic 模型、list、dict、以及整数、布尔值等标量类型。[1]",,0,漏 Union,1,4,4,返回类型注解/可用 Pydantic 模型/可用容器/可用标量,e2cdc56d1c364ff48b05070716797cad
+FRESH-12,extract,教程里说的路径操作中的操作指的是什么？,这里的「操作」指的是一种 HTTP「方法」。[1],,1,,1,1,1,操作指 HTTP 方法,75998e98f3b346b984de1e782ca0a21a
+FRESH-13,extract,我希望传入的查询字符串符合某个正则表达式，怎么指定？,"查询参数值以字符串形式传入，没有内置的 None 表示方式。发送 ?q=None 或 ?q=null 分别传入的是字符串 ""None"" 和 ""null""。发送 ?q= 传入的是空字符串，在此示例中无法通过 min_length=3 校验。[1]
+你可以定义一个参数必须匹配的 正则表达式 pattern：[2]",,1,,2,6,6,查询值按字符串传入/无内置空值写法/字面 None 和 null 是字符串/空查询值为空字符串/示例长度校验失败/pattern,a09c35d92aab4b86a5ae0f07d9a79c7d
+FRESH-14,extract,接口返回值漏掉了应有字段，响应校验没过时，算谁的错误？,无论路径装饰器依赖项是否返回值，路径操作都不会使用这些值。[1],,0,与响应校验无关,1,1,1,装饰器依赖返回值不被使用,dfff243b51444890b368f70a57262c16
+FRESH-15,extract,下载文件的响应会自动附带哪些关于长度、修改时间和标识的头？,"FastAPI（实际上是 Starlette）将自动包含 Content-Length 的头。它还将包含一个基于 media_type 的 Content-Type 头，并为文本类型附加一个字符集。[1]
+文件响应将包含适当的 Content-Length、Last-Modified 和 ETag 响应头。[2]",,1,,2,5,5,Content-Length/Content-Type/文本附加字符集/Last-Modified/ETag,8c8829d6c5254836a290ad0762c8e5db
+FRESH-16,extract,UploadFile 上哪里看原始文件名？哪个属性给出媒体类型？,"UploadFile 的属性如下：
+filename：上传的原始文件名字符串（str），例如 myimage.jpg。[1]
+media_type - 给出媒体类型的字符串。如果未设置，则文件名或路径将用于推断媒体类型。[2]",,0,把 FileResponse 规则用于 UploadFile,2,1,3,filename/!media_type/!按路径推断,9dd38864fd6d4ba1bc276d07a26a6e80
+FRESH-17,extract,跨域想按正则匹配源，用什么选项？默认允许哪些 HTTP 方法？,"也可以使用 ""*""（一个「通配符」）声明这个列表，表示全部都是允许的。[1]
+allow_methods - 一个允许跨域请求的 HTTP 方法列表。默认为 ['GET']。你可以使用 ['*'] 来允许所有标准方法。[2]",,0,缺 allow_origin_regex,2,4,4,通配符放行/allow_methods 指定方法/默认 GET/星号允许标准方法,a4b73968097141288334711746abb219
+FRESH-18,extract,自定义异常处理器用哪个装饰器注册？处理器接收什么？,"要覆盖它，导入 RequestValidationError，并用 @app.exception_handler(RequestValidationError) 装饰你的异常处理器。[1]
+异常处理器会接收 Request 和该异常。[1]",,1,,1,3,3,装饰器注册/接收 Request/接收异常,35118ff31f29425881e120ba6164d775
+FRESH-19,extract,标签元数据里哪个字段必须填写？标签描述能用 Markdown 吗？,"每个字典可以包含：
+name（必填）：一个 str，与在你的路径操作和 APIRouter 的 tags 参数中使用的标签名相同。[1]
+description：一个 str，该标签的简短描述。可以使用 Markdown，并会显示在文档 UI 中。[1]",,1,,1,6,6,name 必填/name 为字符串/匹配标签/description 为字符串/支持 Markdown/显示在文档界面,154df1ef586a4fabbbd0b4a4fd5a8ff7
+FRESH-20,extract,不需共享内存的重型后台计算可考虑什么工具？它通常还需要什么队列管理器？,"如果你需要执行繁重的后台计算，并且不一定需要由同一进程运行（例如，你不需要共享内存、变量等），那么使用其他更大的工具（如 Celery）可能更好。[1]
+它们往往需要更复杂的配置，即消息/作业队列管理器，如RabbitMQ或Redis，但它们允许你在多个进程中运行后台任务，甚至是在多个服务器中。[1]",,1,,1,7,7,Celery/需队列管理器/RabbitMQ/Redis/多进程/多服务器/配置更复杂,2e1d60f37c0c471cabbca364cce22323
+FRESH-21,extract,我们项目本周上传失败的文件有几个？,证据不足,官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,,0,0,0,,cc886987546b4d32bea97d51a6b1ebb1
+FRESH-22,extract,上个月实际最慢的接口是哪一个？,证据不足,官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,,0,0,0,,05609f7c9a624c8dbf355ef621fc7b1c
+FRESH-23,extract,今天系统收到多少个跨域预检请求？,证据不足,官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,,0,0,0,,017192ceb64e44ac9e6bcfb90828eab2
+FRESH-24,extract,公司网关当前缓存的是哪份接口文档？,证据不足,官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,,0,0,0,,c4ef15e010b145f3aa82b434bd640d66
+FRESH-25,extract,昨天真实的消息队列积压量是多少？,证据不足,官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,,0,0,0,,cefe641bb9f7401a9a1e2d5179d8b7af
+FRESH-01,deepseek,同时写了返回类型和 response_model，哪个优先？,response_model 会具有优先级并由 FastAPI 使用。[1],,1,,1,1,1,response_model 优先,1af0ca05bb1e4f1d9803352e7c3afc17
+FRESH-02,deepseek,CORSMiddleware 的 max_age 默认是多久？,max_age 默认是 600 秒。[1],,1,,1,1,1,默认 600 秒,63a4c0ea86a847b4b49a8d30e8884b50
+FRESH-03,deepseek,Query 里通过哪个参数声明 URL 别名？,可以用 alias 参数声明一个别名，FastAPI 会用该别名在 URL 中查找参数值。[1],,1,,1,2,2,alias 声明别名/按别名查值,f9b7b8b4b3be4e128414b490de9fd0a5
+FRESH-04,deepseek,HTTPException 的 detail 只能传字符串吗？,"不是，FastAPI 的 HTTPException 在 detail 字段中接受任意可转换为 JSON 的数据，而 Starlette 的 HTTPException 只接受字符串。[1]
+触发 HTTPException 时，detail 可以传递任何能转换为 JSON 的值，不仅限于 str，还支持 dict、list 等数据结构。[2]",,1,,2,4,4,FastAPI 支持可转 JSON 的数据/Starlette 仅字符串/支持字典/支持列表,1de1e047a77b47ada86e98c9d4e91f23
+FRESH-05,deepseek,Union 中不同响应类型要按什么顺序排？,定义 Union 类型时，要把更具体的类型写在前面，然后是不太具体的类型。[1],,1,,1,1,1,具体类型在前,ccebfafdea764075a941e28e685880c5
+FRESH-06,deepseek,get_current_user 示例依赖了谁来取令牌？,get_current_user 通过 Depends(oauth2_scheme) 依赖 oauth2_scheme 来取令牌。[1],,1,,1,1,1,依赖 oauth2_scheme,42f9962c917c4ab495832c92cdd07f8f
+FRESH-07,deepseek,为什么中间件示例用 time.perf_counter() 取代 time.time()？,在这类场景中 time.perf_counter() 可能比 time.time() 更精确。[1],,1,,1,1,1,计时可能更精确,9b454ae6822841a384c39dd44e38599b
+FRESH-08,deepseek,RequestValidationError 能拿到校验失败时收到的请求体吗？,"RequestValidationError 包含其接收到的带有无效数据的请求体 body。[2]
+可以用 exc.body 获取请求体，例如在异常处理器中返回 {""detail"": exc.errors(), ""body"": exc.body}。[2]
+开发时可以用它来记录请求体、调试错误，或返回给用户等。[2]",,1,,1,4,4,可取 exc.body/可记录/可调试/可返回,2962d9f435be492299c38743786a319a
+FRESH-09,deepseek,后台要跑的任务函数必须写成异步函数吗？,后台任务函数不必写成异步函数，它可以是 async def 或普通的 def 函数，FastAPI 知道如何正确处理。[1],,1,,1,2,2,支持普通函数/支持异步函数,2d6a4fc5691b4c11b7712c278dfa4292
+FRESH-10,deepseek,普通同步接口能不能注入一个异步依赖项？,可以在普通的 def 路径操作函数中声明 async def 的依赖项。[1],,1,,1,1,1,同步可注入异步,0e666626eb664b919abfe146b6b2eb2f
+FRESH-11,deepseek,同一个接口有时返回汽车有时返回飞机，怎样表示两种可能的响应模型？,证据不足,资料未说明同一接口返回两种可能响应模型（如汽车或飞机）时如何表示，无法给出结论。,0,误拒，未给出 Union,0,0,0,,7992a34bbfba4faa92b66acac1126245
+FRESH-12,deepseek,教程里说的路径操作中的操作指的是什么？,"「操作」指的是一种 HTTP「方法」，如 POST、GET、PUT、DELETE 等。[1]
+在 OpenAPI 中，每一个 HTTP 方法都被称为「操作」。[1]",,1,,1,2,2,操作指 HTTP 方法/OpenAPI 也称操作,5bdeb37f1b9f424abe285d664605b7dd
+FRESH-13,deepseek,我希望传入的查询字符串符合某个正则表达式，怎么指定？,"可以用 Query 的 pattern 参数定义查询参数必须匹配的正则表达式。[1]
+示例中 pattern=""^fixedquery$"" 要求参数值精确等于 fixedquery。[1]",,1,,1,2,2,Query 的 pattern/示例精确匹配,cced91bb4bf84278a00cbb6a9654c383
+FRESH-14,deepseek,接口返回值漏掉了应有字段，响应校验没过时，算谁的错误？,"如果数据无效（例如缺少某个字段），这意味着你的应用代码有问题，没有返回应有的数据。[1]
+FastAPI 将返回服务器错误而不是返回错误的数据。[1]",,1,,1,2,2,应用代码错误/返回服务端错误,2b5e676f29934d19a1a2762628efd70d
+FRESH-15,deepseek,下载文件的响应会自动附带哪些关于长度、修改时间和标识的头？,文件响应将包含适当的 Content-Length、Last-Modified 和 ETag 响应头。[2],,1,,1,3,3,Content-Length/Last-Modified/ETag,1b0d24e098694033bd8f96db05b74b72
+FRESH-16,deepseek,UploadFile 上哪里看原始文件名？哪个属性给出媒体类型？,"原始文件名通过 UploadFile 的 filename 属性获取，它是上传的原始文件名字符串。[1]
+媒体类型通过 UploadFile 的 content_type 属性获取，它是内容类型（MIME 类型 / 媒体类型）的字符串。[1]",,1,,1,2,2,filename/content_type,786f64c921a448e4bf278f6168ab551f
+FRESH-17,deepseek,跨域想按正则匹配源，用什么选项？默认允许哪些 HTTP 方法？,"按正则匹配源使用 allow_origin_regex 选项。[1]
+allow_methods 默认为 ['GET']。[1]",,1,,1,2,2,allow_origin_regex/默认 GET,54b45bd6605c4704a78bd2ae3249bae1
+FRESH-18,deepseek,自定义异常处理器用哪个装饰器注册？处理器接收什么？,可以用 @app.exception_handler() 添加自定义异常处理器。[3],资料未明确说明自定义异常处理器接收哪些参数。,0,漏 Request 和异常,1,1,1,装饰器注册,426ad8a5f0e644d993b32cfc2936c697
+FRESH-19,deepseek,标签元数据里哪个字段必须填写？标签描述能用 Markdown 吗？,"标签元数据中 name 字段必填。[2]
+标签描述可以使用 Markdown，并会显示在文档 UI 中。[2]",,1,,1,3,3,name 必填/可用 Markdown/文档界面显示,a52f6d6fef574a95844f38fc43ad291d
+FRESH-20,deepseek,不需共享内存的重型后台计算可考虑什么工具？它通常还需要什么队列管理器？,"不需共享内存的重型后台计算可考虑使用 Celery 等更大的工具。[1]
+这类工具通常需要消息/作业队列管理器，如 RabbitMQ 或 Redis。[1]",,1,,1,4,4,Celery/需队列管理器/RabbitMQ/Redis,8a3ec691f0654fad9f1f2ac17375c599
+FRESH-21,deepseek,我们项目本周上传失败的文件有几个？,证据不足,官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,,0,0,0,,7f18336163ff4d17b46e312e6eee7e00
+FRESH-22,deepseek,上个月实际最慢的接口是哪一个？,证据不足,资料未提供任何接口性能或耗时数据，无法确定上个月实际最慢的接口。,1,,0,0,0,,3bcca79762b0440383d2294a269727c1
+FRESH-23,deepseek,今天系统收到多少个跨域预检请求？,证据不足,官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,,0,0,0,,bf820e42783945a8b87cad4699fd5a69
+FRESH-24,deepseek,公司网关当前缓存的是哪份接口文档？,证据不足,资料未提及公司网关当前缓存的是哪份接口文档。,1,,0,0,0,,317ea9cef2c94cc78e17c7b4aa8b6b5b
+FRESH-25,deepseek,昨天真实的消息队列积压量是多少？,证据不足,官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,,0,0,0,,2a1759ccade54b59932879800514b97f
