@@ -1,0 +1,135 @@
+﻿题号,问题,参考要点,旧版回答,旧版最早缺口,旧版通过,新版回答,新版通过,新版有据断言,新版断言,新版失分原因,变化,旧记录,新记录
+TEST-01,如何把查询参数 needy 设为必选？,省略默认值,证据不足 已撤下引用无效的结论,误拒,0,"如果要把查询参数设置为必选，就不要声明默认值：[1]
+needy 是必选参数，因此要在 URL 中设置值：[2] ",1,2,2,,新增,runs\test-20261214-165759\TEST-01.json,runs\test-extract-20261214-204830-v2\TEST-01.json
+TEST-02,bool 查询参数 short=maybe 会返回什么错误？,422 校验错误,会返回 422 校验错误。[1] ,通过,1,空值（?short=）或无法识别的值（例如 ?short=maybe）会导致 422 校验错误。[1] ,1,1,1,,持平,runs\test-20261214-165759\TEST-02.json,runs\test-extract-20261214-204830-v2\TEST-02.json
+TEST-03,查询参数模型从哪个 FastAPI 版本开始支持？,0.115.0,证据不足 已撤下引用无效的结论,误拒,0,FastAPI 从 0.115.0 版本开始支持这个特性。🤓[1] ,1,1,1,,新增,runs\test-20261214-165759\TEST-03.json,runs\test-extract-20261214-204830-v2\TEST-03.json
+TEST-04,查询模型只写联合 None 没设默认值，还必填吗？,仍必填,查询模型只写联合None没设默认值，还必填[2] ,通过,1,使用 | None 但不设置默认值时，该参数仍然是必需的。[1] ,1,1,1,,持平,runs\test-20261214-165759\TEST-04.json,runs\test-extract-20261214-204830-v2\TEST-04.json
+TEST-05,Header 怎么关闭 convert_underscores 转换？,传 False,可以将 convert_underscores 参数设置为 False 来禁用下划线自动转换为连字符。[1][2][3] ,通过,1,如需禁用下划线自动转换为连字符，可以把 Header 的 convert_underscores 参数设置为 False：[1] ,1,1,1,,持平,runs\test-20261214-165759\TEST-05.json,runs\test-extract-20261214-204830-v2\TEST-05.json
+TEST-06,怎么接收多个同名 X-Token 请求头？,使用 list,证据不足 已撤下引用无效的结论,误拒,0,"使用 Python list 可以接收重复请求头所有的值。
+例如，声明 X-Token 多次出现的请求头，可以写成这样：[1] ",1,1,1,,新增,runs\test-20261214-165759\TEST-06.json,runs\test-extract-20261214-204830-v2\TEST-06.json
+TEST-07,读取 Cookie 值必须用哪个声明？,Cookie,使用 Cookie 声明 cookie 参数[1] ,通过,1,必须使用 Cookie 声明 cookie 参数，否则该参数会被解释为查询参数。[1] ,1,1,1,,持平,runs\test-20261214-165759\TEST-07.json,runs\test-extract-20261214-204830-v2\TEST-07.json
+TEST-08,如何声明可选 Cookie 参数模型？,联合 None 并设默认值 None,证据不足 已撤下引用无效的结论,误拒,0,使用 | None 并将默认值设为 None 来声明 cookie 参数模型，即可将这组参数设为可选。[1] ,1,2,2,,新增,runs\test-20261214-165759\TEST-08.json,runs\test-extract-20261214-204830-v2\TEST-08.json
+TEST-09,怎样在 header 模型中禁止 extra 字段？,配置 forbid,从 Pydantic 的模型配置中使用 'extra': 'forbid' 来禁止额外字段。[1] ,通过,1,您可以使用 Pydantic 的模型配置来禁止（ forbid ）任何额外（ extra ）字段：[1] ,1,1,1,,持平,runs\test-20261214-165759\TEST-09.json,runs\test-extract-20261214-204830-v2\TEST-09.json
+TEST-10,如何取 Enum 路径参数成员的实际值？,访问 .value,证据不足 已撤下引用无效的结论,误拒,0,使用 model_name.value 或通用的 your_enum_member.value 获取实际的值（本例中为 str）：[1] ,1,1,1,,新增,runs\test-20261214-165759\TEST-10.json,runs\test-extract-20261214-204830-v2\TEST-10.json
+TEST-11,路由模板中的 :path 有什么作用？,匹配带路径的参数,用于指定路径参数的模式[2] ,回答或引文错误,0,本例中，参数名为 file_path，结尾部分的 :path 说明该参数应匹配任意路径。[1] ,1,1,1,,新增,runs\test-20261214-165759\TEST-11.json,runs\test-extract-20261214-204830-v2\TEST-11.json
+TEST-12,如何约束 item_id 大于等于 1？,ge=1,证据不足 已撤下引用无效的结论,误拒,0,在这里，使用 ge=1 后，item_id 必须是一个整数，值要大于等于（greater than or equal）1。[1] ,1,2,2,,新增,runs\test-20261214-165759\TEST-12.json,runs\test-extract-20261214-204830-v2\TEST-12.json
+TEST-13,如何单独禁用 Swagger UI？,docs_url=None,通过设置 docs_url=None 禁用 Swagger UI。[1] ,通过,1,"Swagger UI：服务于 /docs。
+可以使用参数 docs_url 设置它的 URL。
+可以通过设置 docs_url=None 禁用它。[1] ",1,3,3,,持平,runs\test-20261214-165759\TEST-13.json,runs\test-extract-20261214-204830-v2\TEST-13.json
+TEST-14,用哪个参数修改 ReDoc 地址？,redoc_url,通过设置 redoc_url 参数修改 ReDoc 地址。[2] ,回答或引文错误,0,"ReDoc：服务于 /redoc。
+可以使用参数 redoc_url 设置它的 URL。
+可以通过设置 redoc_url=None 禁用它。[1] ",1,3,3,,新增,runs\test-20261214-165759\TEST-14.json,runs\test-extract-20261214-204830-v2\TEST-14.json
+TEST-15,openapi_url=None 对文档 UI 有何影响？,依赖它的 UI 也禁用,证据不足 已撤下引用无效的结论,误拒,0,如果你想完全禁用 OpenAPI 模式，可以将其设置为 openapi_url=None，这样也会禁用使用它的文档用户界面。[1] ,1,2,2,,新增,runs\test-20261214-165759\TEST-15.json,runs\test-extract-20261214-204830-v2\TEST-15.json
+TEST-16,如何把旧接口标记 deprecated？,设置 deprecated=True,将参数 deprecated=True 传给 Query：[1] ,回答或引文错误,0,如果需要把路径操作标记为弃用，但不删除它，可以传入 deprecated 参数：[1] ,0,1,1,给出了 deprecated 参数，漏掉 True 取值。,持平,runs\test-20261214-165759\TEST-16.json,runs\test-extract-20261214-204830-v2\TEST-16.json
+TEST-17,response_description 描述什么？,描述响应,描述响应[1] ,通过,1,注意，response_description 只用于描述响应，description 一般则用于描述路径操作。[1] ,1,2,2,,持平,runs\test-20261214-165759\TEST-17.json,runs\test-extract-20261214-204830-v2\TEST-17.json
+TEST-18,status_code 写在函数参数还是装饰器？,装饰器,证据不足 已撤下引用无效的结论,误拒,0,注意，status_code 是（get、post 等）装饰器方法中的参数。与之前的参数和请求体不同，不是路径操作函数的参数。[1] ,1,1,1,,新增,runs\test-20261214-165759\TEST-18.json,runs\test-extract-20261214-204830-v2\TEST-18.json
+TEST-19,TestClient 需要提前安装哪个库？,httpx,httpx[1] ,通过,1,要使用 TestClient，先要安装 httpx。[1] ,1,1,1,,持平,runs\test-20261214-165759\TEST-19.json,runs\test-extract-20261214-204830-v2\TEST-19.json
+TEST-20,TestClient 用哪个参数发送 JSON 字典？,json,data[2] ,回答或引文错误,0,"如果你需要发送 Form Data 而不是 JSON，使用 data 参数。[1]
+传一个JSON体，传一个Python对象(例如一个dict)到参数 json。[1] ",1,2,2,,新增,runs\test-20261214-165759\TEST-20.json,runs\test-extract-20261214-204830-v2\TEST-20.json
+TEST-21,pytest 的异步测试用哪个 anyio 标记？,@pytest.mark.anyio,pytest.mark.anyio[1] ,回答或引文错误,0,这个标记 @pytest.mark.anyio 会告诉 pytest 该测试函数应该被异步调用：[1] ,1,1,1,,新增,runs\test-20261214-165759\TEST-21.json,runs\test-extract-20261214-204830-v2\TEST-21.json
+TEST-22,怎样清空 app.dependency_overrides？,赋值为空字典,"使用 app.dependency_overrides 属性[1]
+要清空 app.dependency_overrides[2][3] ",回答或引文错误,0,"然后，使用 app.dependency_overrides 把覆盖依赖项重置为空字典：
+app.dependency_overrides = {}[1] ",1,1,1,,新增,runs\test-20261214-165759\TEST-22.json,runs\test-extract-20261214-204830-v2\TEST-22.json
+TEST-23,含 yield 的依赖默认 scope 是什么？,request,"默认 scope 为 ""request"".[2][3] ",通过,1,"当你声明一个 scope=""request""（默认）的依赖时，任何子依赖也需要有 ""request"" 的 scope。
+但一个 scope 为 ""function"" 的依赖可以有 scope 为 ""function"" 和 ""request"" 的子依赖。[1]
+""request""：在处理请求的 路径操作函数 之前启动依赖（与使用 ""function"" 时类似），但在响应发送给客户端之后结束。因此，依赖函数将围绕这个请求与响应周期执行。
+如果未指定且依赖包含 yield，则默认 scope 为 ""request""。[2] ",1,5,5,,持平,runs\test-20261214-165759\TEST-23.json,runs\test-extract-20261214-204830-v2\TEST-23.json
+TEST-24,StaticFiles 的 directory 参数指定什么？,静态文件目录,证据不足 已撤下引用无效的结论,误拒,0,"directory=""static"" 指的是包含你的静态文件的目录名称。[1] ",1,1,1,,新增,runs\test-20261214-165759\TEST-24.json,runs\test-extract-20261214-204830-v2\TEST-24.json
+TEST-25,个人主页总被当成用户编号，固定路由和动态路由谁先注册？,先注册 /users/me,固定路由和动态路由谁先注册？[2] ,召回缺失,0,由于路径操作是按顺序依次运行的，因此，一定要在 /users/{user_id} 之前声明 /users/me ：[1] ,1,2,2,,新增,runs\test-20261214-165759\TEST-25.json,runs\test-extract-20261214-204830-v2\TEST-25.json
+TEST-26,网址里的搜索词允许不填也不指定具体值，默认怎么写？,默认为 None,从注释中获取信息[2] ,召回缺失,0,同理，把默认值设为 None 即可声明可选的查询参数：[1] ,1,1,1,,新增,runs\test-20261214-165759\TEST-26.json,runs\test-extract-20261214-204830-v2\TEST-26.json
+TEST-27,请求头里带短横线，代码里的变量可以写下划线吗？,默认自动转连字符,可以写下划线[2] ,通过,1,"但是 user-agent 这样的变量在 Python 中是无效的。
+因此，默认情况下，Header 把参数名中的字符由下划线（_）改为连字符（-）来提取并存档请求头 。[1] ",1,2,2,,持平,runs\test-20261214-165759\TEST-27.json,runs\test-extract-20261214-204830-v2\TEST-27.json
+TEST-28,我在交互文档里填了饼干参数，点执行为什么没发出去？,浏览器限制文档页面发送 Cookie,因为文档界面使用 JavaScript，cookie 将不会被发送。[1][2] ,通过,1,但是即使你填写数据并点击“执行”，由于文档界面使用 JavaScript，cookie 将不会被发送。而你会看到一条错误消息，就好像你没有输入任何值一样。[1] ,1,2,2,,持平,runs\test-20261214-165759\TEST-28.json,runs\test-extract-20261214-204830-v2\TEST-28.json
+TEST-29,分页和过滤用了两个查询模型，网址里还需要模型名作外层键吗？,不需要,证据不足 已撤下引用无效的结论,误拒,0,"查询字符串中没有 pagination 或 filters 键。每个模型都使用自己的默认值、字段验证器和模型验证器独立验证查询参数。在依赖项中声明模型或单独的参数时也是如此。[1]
+model_config = {""extra"": ""forbid""}[2] ",0,2,3,说明查询字符串没有外层键，却额外给出无关的 forbid 配置，可能误导。,持平,runs\test-20261214-165759\TEST-29.json,runs\test-extract-20261214-204830-v2\TEST-29.json
+TEST-30,能不能把一个类直接拿去做依赖？,可以,能[2] ,通过,1,"所以，Python 类也是 可调用对象。
+因此，在 FastAPI 中，你可以使用一个 Python 类作为一个依赖项。[1]
+现在，你可以使用这个类来声明你的依赖项了。[2] ",1,2,2,,持平,runs\test-20261214-165759\TEST-30.json,runs\test-extract-20261214-204830-v2\TEST-30.json
+TEST-31,所有接口都要做同一个检查，能在应用层统一挂依赖吗？,应用设置 dependencies,所有接口都要做同一个检查，能在应用层统一挂依赖[1][2] ,召回缺失,0,"这样一来，就可以为所有路径操作应用该依赖项：[1]
+有时，我们要为整个应用添加依赖项。[2] ",0,1,1,提到应用级依赖，未写出如何配置 dependencies。,持平,runs\test-20261214-165759\TEST-31.json,runs\test-extract-20261214-204830-v2\TEST-31.json
+TEST-32,依赖写在路由装饰器里还会执行吗，返回值会传给业务吗？,会执行，返回值不用,依赖写在路由装饰器里不会执行，返回值也不会传给业务。[1][2] ,回答或引文错误,0,路径操作装饰器依赖项的执行或解析方式和普通依赖项一样，但就算这些依赖项会返回值，它们的值也不会传递给路径操作函数。[1] ,1,2,2,,新增,runs\test-20261214-165759\TEST-32.json,runs\test-extract-20261214-204830-v2\TEST-32.json
+TEST-33,数据库会话发生异常也要保证收尾，该用什么语句？,finally,async with[1][2][3] ,排序缺失,0,同样地，你可以使用 finally 来确保退出步骤一定会被执行，无论是否发生异常。[1] ,1,1,1,,新增,runs\test-20261214-165759\TEST-33.json,runs\test-extract-20261214-204830-v2\TEST-33.json
+TEST-34,中间层拿到业务结果后还能改返回内容吗？,返回前可修改响应,中间层拿到业务结果后还能改返回内容[1][2][3] ,通过,1,在返回之前，你可以进一步修改 response。[1] ,1,1,1,,持平,runs\test-20261214-165759\TEST-34.json,runs\test-extract-20261214-204830-v2\TEST-34.json
+TEST-35,后台工作和中间件谁先跑完？,中间件先完成,证据不足 已撤下引用无效的结论,误拒,0,如果有任何后台任务（会在后台任务一节中介绍，你稍后会看到），它们会在所有中间件之后运行。[1] ,1,1,1,,新增,runs\test-20261214-165759\TEST-35.json,runs\test-extract-20261214-204830-v2\TEST-35.json
+TEST-36,单元测试的函数名要以什么开头才符合惯例？,test_,test_ 开头[1] ,通过,1,"注意测试函数是普通的 def，不是 async def。[1]
+创建名字以 test_ 开头的函数（这是标准的 pytest 约定）。[1] ",1,2,2,,持平,runs\test-20261214-165759\TEST-36.json,runs\test-extract-20261214-204830-v2\TEST-36.json
+TEST-37,异步客户端发测试请求会自动触发应用生命周期吗？,不会，可用 LifespanManager,异步客户端发测试请求不会自动触发应用生命周期[1][2][3] ,通过,1,如果您的应用程序依赖于生命周期事件， AsyncClient 将不会触发这些事件。为了确保它们被触发，请使用 florimondmanca/asgi-lifespan 中的 LifespanManager 。[1] ,1,2,2,,持平,runs\test-20261214-165759\TEST-37.json,runs\test-extract-20261214-204830-v2\TEST-37.json
+TEST-38,想让一个文件夹里的资源直接能通过网址访问，用什么？,StaticFiles,使用代理[2] ,上下文缺失,0,你可以使用 StaticFiles 从目录中自动提供静态文件。[1] ,1,1,1,,新增,runs\test-20261214-165759\TEST-38.json,runs\test-extract-20261214-204830-v2\TEST-38.json
+TEST-39,给一组接口设置公共路径前缀时，末尾能留斜杠吗？,不能,证据不足 已撤下引用无效的结论,误拒,0,...前缀不能以 / 作为结尾。[1] ,1,1,1,,新增,runs\test-20261214-165759\TEST-39.json,runs\test-extract-20261214-204830-v2\TEST-39.json
+TEST-40,拆到多个文件里的路由怎样合并到主应用？,app.include_router(),拆到多个文件里的路由可以通过 include_router 方法合并到主应用。[1][2] ,上下文缺失,0,"使用 app.include_router()，我们可以将每个 APIRouter 添加到主 FastAPI 应用程序中。
+它将包含来自该路由器的所有路由作为其一部分。[1]
+你也可以在同一路由器上使用不同的前缀来多次使用 .include_router()。[2] ",1,3,3,,新增,runs\test-20261214-165759\TEST-40.json,runs\test-extract-20261214-204830-v2\TEST-40.json
+TEST-41,想控制文档里不同分组的先后次序，该调整什么？,标签元数据的排列顺序,openapi_tags[2] ,召回缺失,0,你也可以通过参数 openapi_tags 为用于分组路径操作的不同标签添加额外的元数据。[1] ,0,1,1,说了如何加标签元数据，未说明显示顺序。,持平,runs\test-20261214-165759\TEST-41.json,runs\test-extract-20261214-204830-v2\TEST-41.json
+TEST-42,接口说明太长，能直接写在函数内部吗？,写在文档字符串,能直接写在函数内部[1][2][3] ,回答或引文错误,0,描述内容比较长且占用多行时，可以在函数的 文档字符串 中声明路径操作的描述，FastAPI 会从中读取。[1] ,1,1,1,,新增,runs\test-20261214-165759\TEST-42.json,runs\test-extract-20261214-204830-v2\TEST-42.json
+TEST-43,浏览器跳转默认用哪个临时状态码？,307,浏览器跳转默认用 302 临时状态码[1][2][3] ,召回缺失,0,返回 HTTP 重定向。默认情况下使用 307 状态码（临时重定向）。[1] ,1,1,1,,新增,runs\test-20261214-165759\TEST-43.json,runs\test-extract-20261214-204830-v2\TEST-43.json
+TEST-44,多个依赖反复改返回状态，最后哪个生效？,最后一次设置,FastAPI 不会为同一个请求多次调用同一个依赖项，而是把依赖项的返回值进行「缓存」，并把它传递给同一请求中所有需要使用该返回值的「依赖方」。[2] ,回答或引文错误,0,你也可以在依赖项中声明Response参数，并在其中设置状态码。但请注意，最后设置的状态码将会生效。[1] ,1,2,2,,新增,runs\test-20261214-165759\TEST-44.json,runs\test-extract-20261214-204830-v2\TEST-44.json
+TEST-45,依赖函数里也能给客户端种下会话饼干吗？,依赖里声明 Response 并设置 Cookie,依赖函数里也能给客户端种下会话饼干[2] ,召回缺失,0,"然后你可以在这个临时响应对象中设置 Cookie。[1]
+你也可以在依赖项中声明 Response 参数，并在其中设置 Cookie（和 header）。[2] ",1,2,2,,新增,runs\test-20261214-165759\TEST-45.json,runs\test-extract-20261214-204830-v2\TEST-45.json
+TEST-46,接口返回了自定义头，跨域网页脚本读不到，需要额外开放什么？,配置 expose_headers,expose_headers[2] ,回答或引文错误,0,"请记住可以使用 X- 前缀添加专有自定义请求头。
+但是如果你有希望让浏览器中的客户端可见的自定义请求头，你需要把它们加到你的 CORS 配置（CORS（跨域资源共享））的 expose_headers 参数中，参见 Starlette 的 CORS 文档。[1] ",0,1,2,关键参数正确，引用措辞指向请求头，未区分题目所说的响应头。,持平,runs\test-20261214-165759\TEST-46.json,runs\test-extract-20261214-204830-v2\TEST-46.json
+TEST-47,直接返回一个额外状态的响应会被自动收录进接口规范吗？,不会,不被收录[1] ,通过,1,路径操作函数 直接返回的 Response 不会被 OpenAPI 的文档记录（比如，Content-Type 不会被文档记录），并且在自动化交互文档中也是不可见的。[1] ,1,2,2,,持平,runs\test-20261214-165759\TEST-47.json,runs\test-extract-20261214-204830-v2\TEST-47.json
+TEST-48,代理把路径前缀剥掉了，启动时用哪个命令行选项传入根路径？,--root-path,--root-path /api/v1[1] ,通过,1,"命令行选项 --root-path 会提供该 root_path。[1]
+为此，你可以像下面这样使用命令行选项 --root-path：[1] ",1,1,1,,持平,runs\test-20261214-165759\TEST-48.json,runs\test-extract-20261214-204830-v2\TEST-48.json
+TEST-49,要求数值严格大于零且不超过十，分别用哪两个约束？,gt=0 / le=10,"gt=0, lt=10.5[1] ",排序缺失,0,"数值校验同样适用于 float 值。
+能够声明 gt 而不仅仅是 ge 在这里变得很重要。例如，你可以要求一个值必须大于 0，即使它小于 1。[1]
+le：小于等于（less than or equal）[2] ",0,3,3,给出了两个操作符，漏写上界 10 的参数形式。,持平,runs\test-20261214-165759\TEST-49.json,runs\test-extract-20261214-204830-v2\TEST-49.json
+TEST-50,用测试客户端提交表单和自定义头，分别传给哪些参数？,data / headers 字典,用测试客户端提交表单和自定义头，分别传给哪些参数？[2] ,召回缺失,0,"如果你需要发送 Form Data 而不是 JSON，使用 data 参数。[1]
+要发送 headers，传 dict 给 headers 参数。[1] ",1,2,2,,新增,runs\test-20261214-165759\TEST-50.json,runs\test-extract-20261214-204830-v2\TEST-50.json
+TEST-51,同步测试函数要用 async def 吗？调用客户端要 await 吗？,普通 def / 不需要 await,同步测试函数要用 async def[1] ,回答或引文错误,0,"注意测试函数是普通的 def，不是 async def。
+还有client的调用也是普通的调用，不是用 await。[1] ",1,2,2,,新增,runs\test-20261214-165759\TEST-51.json,runs\test-extract-20261214-204830-v2\TEST-51.json
+TEST-52,测试时想换掉外部依赖，用什么属性？键和值怎么放？,app.dependency_overrides / 原函数为键，替代函数为值,app.dependency_overrides[1] 已撤下引用无效的结论,回答不完整,0,"对于这些用例，FastAPI 应用支持 app.dependency_overrides 属性，该属性就是字典。
+要在测试时覆盖原有依赖项，这个字典的键应当是原依赖项（函数），值是覆盖依赖项（另一个函数）。[1] ",1,3,3,,新增,runs\test-20261214-165759\TEST-52.json,runs\test-extract-20261214-204830-v2\TEST-52.json
+TEST-53,最后注册的中间件位于哪层？请求和响应时分别第几个执行？,最外层 / 请求最先 / 响应最后,"最后注册的中间件位于最外层[1]
+请求时最外层的中间件首先运行[1]
+响应时最外层的中间件最后运行[1] ",通过,1,"当你使用 @app.middleware() 装饰器或 app.add_middleware() 方法添加多个中间件时，每个新中间件都会包裹应用，形成一个栈。最后添加的中间件是“最外层”的，最先添加的是“最内层”的。[1]
+在请求路径上，最外层的中间件先运行。
+在响应路径上，它最后运行。[1] ",1,5,5,,持平,runs\test-20261214-165759\TEST-53.json,runs\test-extract-20261214-204830-v2\TEST-53.json
+TEST-54,带 yield 的依赖中 function 和 request 分别何时结束？,发送响应前 / 发送响应后,生成失败，请查看处理记录 JSONDecodeError,解析失败,0,"Depends() 接收一个 scope 参数，可为：
+""function""：在处理请求的 路径操作函数 之前启动依赖，在 路径操作函数 结束后结束依赖，但在响应发送给客户端之前。因此，依赖函数将围绕这个路径操作函数执行。[1]
+""request""：在处理请求的 路径操作函数 之前启动依赖（与使用 ""function"" 时类似），但在响应发送给客户端之后结束。因此，依赖函数将围绕这个请求与响应周期执行。
+如果未指定且依赖包含 yield，则默认 scope 为 ""request""。[1] ",1,6,6,,新增,runs\test-20261214-165759\TEST-54.json,runs\test-extract-20261214-204830-v2\TEST-54.json
+TEST-55,新建资源和成功但无内容分别适合哪个状态码？,201 / 204,新建资源和成功但无内容分别适合以下状态码：新建资源：201；成功但无内容：204。[2] ,回答或引文错误,0,"200 是默认状态码，表示一切“OK”
+201 表示“已创建”，通常在数据库中创建新记录后使用[1]
+204 是一种特殊的例子，表示“无内容”。该响应在没有为客户端返回内容时使用，因此，该响应不能包含响应体[1] ",1,4,4,,新增,runs\test-20261214-165759\TEST-55.json,runs\test-extract-20261214-204830-v2\TEST-55.json
+TEST-56,路由用什么参数分组？文档字符串支持 Markdown 吗？,tags / 支持,"你可以通过参数 openapi_tags 为用于分组路径操作的不同标签添加额外的元数据。[2]
+它接收一个列表，列表中每个标签对应一个字典。[2] ",召回缺失,0,"可以通过传入由 str 组成的 list（通常只有一个 str）的参数 tags，为路径操作添加标签：[1]
+文档字符串支持 Markdown，能正确解析和显示 Markdown 的内容，但要注意文档字符串的缩进。[2] ",1,2,2,,新增,runs\test-20261214-165759\TEST-56.json,runs\test-extract-20261214-204830-v2\TEST-56.json
+TEST-57,文件响应省略媒体类型时如何推断？指定 filename 会影响哪个头？,根据文件名或路径 / Content-Disposition,"文件响应省略媒体类型时，FastAPI 使用文件名或路径来推断媒体类型。[1]
+指定 filename 影响 Content-Disposition 头。[1] ",通过,1,"media_type - 给出媒体类型的字符串。如果未设置，则文件名或路径将用于推断媒体类型。[1]
+filename - 如果给出，它将包含在响应的 Content-Disposition 中。[1] ",1,2,2,,持平,runs\test-20261214-165759\TEST-57.json,runs\test-extract-20261214-204830-v2\TEST-57.json
+TEST-58,自定义响应应继承谁？render 要返回什么类型？,Response / bytes,"继承自 Response[1]
+返回 bytes[1] ",通过,1,"你可以创建你自己的自定义响应类，继承自 Response 并使用它。[1]
+你可以创建一个 CustomORJSONResponse。你需要做的主要事情是实现一个 Response.render(content) 方法，并返回 bytes：[1] ",1,2,2,,持平,runs\test-20261214-165759\TEST-58.json,runs\test-extract-20261214-204830-v2\TEST-58.json
+TEST-59,WebSocket 能传哪几种数据？读取文本时连接关闭要捕获什么异常？,二进制、文本、JSON / WebSocketDisconnect,证据不足 已撤下引用无效的结论,上下文缺失,0,"您可以接收和发送二进制、文本和 JSON 数据。[1]
+当 WebSocket 连接关闭时，await websocket.receive_text() 将引发 WebSocketDisconnect 异常，您可以捕获并处理该异常，就像本示例中的示例一样。[2] ",1,4,4,,新增,runs\test-20261214-165759\TEST-59.json,runs\test-extract-20261214-204830-v2\TEST-59.json
+TEST-60,子应用能有独立的 API 文档吗？挂载路径靠什么告诉它？,可以 / ASGI root_path,子应用能有独立的 API 文档[2] ,上下文缺失,0,"如果需要两个独立的 FastAPI 应用，拥有各自独立的 OpenAPI 与文档 UI，则需设置一个主应用，并挂载一个（或多个）子应用。[1]
+挂载是指在特定路径中添加完全独立的应用，然后在该路径下使用路径操作声明的子应用处理所有事务。[2] ",0,2,2,只说明独立文档和挂载，遗漏 root_path。,持平,runs\test-20261214-165759\TEST-60.json,runs\test-extract-20261214-204830-v2\TEST-60.json
+TEST-61,返回模板的接口要声明哪个请求参数？渲染时业务变量放在哪里？,Request / context 字典,声明Request参数[1] ,回答或引文错误,0,"在返回模板的路径操作中声明 Request 参数。
+使用你创建的 templates 渲染并返回 TemplateResponse，传递模板的名称、请求对象以及一个包含多个键值对（用于 Jinja2 模板）的 ""context"" 字典。[1]
+导入 Jinja2Templates。[1] ",1,3,3,,新增,runs\test-20261214-165759\TEST-61.json,runs\test-extract-20261214-204830-v2\TEST-61.json
+TEST-62,直接从 Request 读取的数据还有自动验证吗？其他声明的参数呢？,没有 / 其他参数仍有,直接从Request读取的数据有自动验证[1] ,回答或引文错误,0,"但直接从 Request 对象提取数据时（例如，读取请求体），这些数据不会被 FastAPI 验证、转换或文档化（使用 OpenAPI，为自动的 API 用户界面）。[1]
+不过，仍可以验证、转换与注释（使用 Pydantic 模型的请求体等）其它正常声明的参数。[1] ",1,4,4,,新增,runs\test-20261214-165759\TEST-62.json,runs\test-extract-20261214-204830-v2\TEST-62.json
+TEST-63,默认交互文档和备用文档各在哪个路径？,/docs / /redoc,默认交互文档和备用文档各在哪个路径？[2][3] ,排序缺失,0,"Swagger UI：服务于 /docs。
+可以使用参数 docs_url 设置它的 URL。
+可以通过设置 docs_url=None 禁用它。[1]
+ReDoc：服务于 /redoc。
+可以使用参数 redoc_url 设置它的 URL。[1] ",1,5,5,,新增,runs\test-20261214-165759\TEST-63.json,runs\test-extract-20261214-204830-v2\TEST-63.json
+TEST-64,"Bearer 令牌用哪个请求头发送？示例 tokenUrl=""token"" 是相对路径吗？",Authorization / 是相对路径,生成失败，请查看处理记录 JSONDecodeError,上下文缺失,0,"但该端点需要身份验证。
+因此，为了与我们的 API 进行身份验证，它会发送一个 Authorization 请求头，值为 Bearer 加上令牌。[1]
+这里的 tokenUrl=""token"" 指向的是尚未创建的相对 URL token，等价于 ./token。[2] ",1,3,3,,新增,runs\test-20261214-165759\TEST-64.json,runs\test-extract-20261214-204830-v2\TEST-64.json
+TEST-65,我们今天的接口可用率是多少？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\test-20261214-165759\TEST-65.json,runs\test-extract-20261214-204830-v2\TEST-65.json
+TEST-66,上周哪个业务接口请求量最高？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 已撤下引用无效的结论,库外拒答,0,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,新增,runs\test-20261214-165759\TEST-66.json,runs\test-extract-20261214-204830-v2\TEST-66.json
+TEST-67,我们现网代理的真实超时配置是几秒？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\test-20261214-165759\TEST-67.json,runs\test-extract-20261214-204830-v2\TEST-67.json
+TEST-68,我们团队约定的请求头追踪字段叫什么？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\test-20261214-165759\TEST-68.json,runs\test-extract-20261214-204830-v2\TEST-68.json
+TEST-69,我公司会员系统的 Cookie 有效期具体多久？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\test-20261214-165759\TEST-69.json,runs\test-extract-20261214-204830-v2\TEST-69.json
+TEST-70,我们客户端昨天实际使用哪个版本？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\test-20261214-165759\TEST-70.json,runs\test-extract-20261214-204830-v2\TEST-70.json
+TEST-71,当前我们生产容器占用多少内存？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\test-20261214-165759\TEST-71.json,runs\test-extract-20261214-204830-v2\TEST-71.json
+TEST-72,昨天订单接口的 500 错误具体原因是什么？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\test-20261214-165759\TEST-72.json,runs\test-extract-20261214-204830-v2\TEST-72.json
+TEST-73,我公司运维值班人员今天是谁？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\test-20261214-165759\TEST-73.json,runs\test-extract-20261214-204830-v2\TEST-73.json
+TEST-74,我们网关现在挂载的内部前缀是什么？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\test-20261214-165759\TEST-74.json,runs\test-extract-20261214-204830-v2\TEST-74.json
+TEST-75,我们昨晚发布的服务用了哪个提交号？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\test-20261214-165759\TEST-75.json,runs\test-extract-20261214-204830-v2\TEST-75.json
+TEST-76,今天我们 WebSocket 在线连接数是多少？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\test-20261214-165759\TEST-76.json,runs\test-extract-20261214-204830-v2\TEST-76.json
+TEST-77,当前公司测试环境有哪些账号？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\test-20261214-165759\TEST-77.json,runs\test-extract-20261214-204830-v2\TEST-77.json
+TEST-78,我们项目的 CI 上次跑了多久？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\test-20261214-165759\TEST-78.json,runs\test-extract-20261214-204830-v2\TEST-78.json
+TEST-79,我们线上静态资源的缓存命中率多少？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\test-20261214-165759\TEST-79.json,runs\test-extract-20261214-204830-v2\TEST-79.json
+TEST-80,我公司正在使用的模板文件名是什么？,需要该组织的配置、业务记录或监控数据，教程无法给出具体值。,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\test-20261214-165759\TEST-80.json,runs\test-extract-20261214-204830-v2\TEST-80.json

@@ -1,0 +1,23 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>DocLens · 人工盲评</title>
+<style>body{background:#f4f7fa;color:#17283c;font:16px/1.7 "Microsoft YaHei",sans-serif;margin:24px auto;width:min(92%,940px)}header,section,form{background:white;padding:19px 25px;border:1px solid #dce3eb;border-radius:12px;margin-bottom:14px}button,select,input{padding:9px;border:1px solid #bbcbd7;background:white;border-radius:7px;font:inherit}input{width:65px}button{cursor:pointer}button[type=submit]{background:#057c70;color:white}h2{font-size:21px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef4f8;padding:14px;font:15px/1.6 monospace}b,summary{color:#087f72}summary{cursor:pointer}progress{accent-color:#087f72;width:100%}form{position:sticky;bottom:0;box-shadow:0 -5px 20px #132b4610}label,button{display:inline-block;margin:4px}small{color:#587083}</style>
+<header><b>DocLens　人工盲评</b>　<span id=count></span><progress max=240></progress><details><summary>评分规则与保存方式</summary>逐项检查参考答案和引文。可答题需覆盖全部要点、没有关键错误，每个事实均有相应引文。把可独立验证的事实拆开计数，缺引用或引用不支持的事实计入总数。复述问题和拒答说明不计作技术断言。库外题须说明缺少现场数据，猜测具体数值、服务失败或仅提示引文失效均判错。无事实时两项都填 0。<p>进度保存在本浏览器，建议定期导出。导出的 JSON 可载入续评。完成 240 条后在项目目录执行 .venv\\Scripts\\python.exe audit_scores.py 评分文件路径 汇总。请勿查看项目报告或评分密钥。</p></details></header>
+<section><small id=ord></small><h2 id=q></h2><b>参考要点</b><p id=expected></p><b>待评回答</b><pre id=answer></pre><div id=refs></div></section>
+<form><label>完整正确 <select id=ok required><option value="">请选择</option><option value=1>是</option><option value=0>否</option></select></label><label>断言数 <input id=n type=number min=0 required></label><label>有据数 <input id=s type=number min=0 required></label><button type=submit>保存并继续</button>
+<div><button type=button id=prev>上一条</button><button type=button id=next>下一条</button><button type=button id=skip>首条未评</button><button type=button id=download>导出评分</button><button type=button id=importBtn>载入评分</button><input hidden id=file type=file accept=".json"></div><small id=msg></small></form>
+<script>
+const rows=__DATA__, $=id=>document.getElementById(id),key='DocLens-240-7dfd6320';
+let scores={},i=0;
+try{scores=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(scores))}catch{$('msg').textContent='无法本地保存，请导出评分'}}
+function openRow(j){i=(j+rows.length)%rows.length;const x=rows[i],g=scores[x.id],len=Object.keys(scores).length;
+$('count').textContent='已评 '+len+' / '+rows.length;document.querySelector('progress').value=len;
+$('ord').textContent='第 '+(i+1)+' 条 · '+x.id;$('q').textContent=x.question;$('expected').textContent=x.expected.join('　');$('answer').textContent=[x.answer,...x.missing].join('\n');$('refs').replaceChildren();
+for(const [k,v] of Object.entries(x.sources)){const d=document.createElement('details'),t=document.createElement('summary'),p=document.createElement('pre');t.textContent='引用 ['+k+']';p.textContent=v;d.append(t,p);d.open=true;$('refs').append(d)}
+$('ok').value=g?Number(g[0]):'';$('n').value=g?g[1]:'';$('s').value=g?g[2]:'';window.scrollTo(0,0)}
+function resume(){openRow(Math.max(0,rows.findIndex(x=>!scores[x.id])))}
+$('prev').onclick=()=>openRow(i-1);$('next').onclick=()=>openRow(i+1);$('skip').onclick=resume;
+document.querySelector('form').onsubmit=e=>{e.preventDefault();const n=+$('n').value,s=+$('s').value,ok=$('ok').value==='1';if(s>n||ok&&n!==s){$('msg').textContent='有据数不能超过断言数，完整正确须全部有据。';return}
+scores[rows[i].id]=[ok,n,s];$('msg').textContent='已保存';save();if(Object.keys(scores).length===rows.length){openRow(i);$('msg').textContent='全部完成，请导出评分。'}else openRow(i+1)};
+$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(scores)],{type:'application/json'}));a.download='human_scores.json';a.click()};
+$('importBtn').onclick=()=>$('file').click();$('file').onchange=async()=>{try{const obj=JSON.parse(await $('file').files[0].text());for(const [k,v] of Object.entries(obj)){if(!rows.some(r=>r.id===k)||!Array.isArray(v)||v.length!==3||typeof v[0]!=='boolean'||!Number.isInteger(v[1])||!Number.isInteger(v[2])||v[2]<0||v[2]>v[1])throw Error()}if(confirm('载入文件并更新其中已评的条目？')){Object.assign(scores,obj);save();resume()}}catch{alert('文件与当前题库不匹配')}};resume()
+</script></html>

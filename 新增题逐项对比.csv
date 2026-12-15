@@ -1,0 +1,42 @@
+﻿题号,问题,参考要点,旧版回答,旧版最早缺口,旧版通过,新版回答,新版通过,新版有据断言,新版断言,新版失分原因,变化,旧记录,新记录
+FRESH-01,同时写了返回类型和 response_model，哪个优先？,response_model 优先,response_model 会具有优先级并由 FastAPI 使用。[1] ,通过,1,如果你同时声明了返回类型和 response_model，response_model 会具有优先级并由 FastAPI 使用。[1] ,1,1,1,,持平,runs\fresh-20261214-204316-baseline\FRESH-01.json,runs\fresh-extract-20261214-204845-v2\FRESH-01.json
+FRESH-02,CORSMiddleware 的 max_age 默认是多久？,600 秒,default is 600.[1] ,回答或引文错误,0,max_age - 设定浏览器缓存 CORS 响应的最长时间，单位是秒。默认为 600。[1] ,1,2,2,,新增,runs\fresh-20261214-204316-baseline\FRESH-02.json,runs\fresh-extract-20261214-204845-v2\FRESH-02.json
+FRESH-03,Query 里通过哪个参数声明 URL 别名？,alias,alias[2] ,通过,1,"但你仍然需要它在 URL 中就是 item-query...
+这时可以用 alias 参数声明一个别名，FastAPI 会用该别名在 URL 中查找参数值：[1] ",1,1,1,,持平,runs\fresh-20261214-204316-baseline\FRESH-03.json,runs\fresh-extract-20261214-204845-v2\FRESH-03.json
+FRESH-04,HTTPException 的 detail 只能传字符串吗？,可以是任意可转 JSON 的数据,detail只能传字符串[2] ,回答或引文错误,0,"FastAPI 的 HTTPException 错误类继承自 Starlette 的 HTTPException 错误类。
+它们之间的唯一区别是，FastAPI 的 HTTPException 在 detail 字段中接受任意可转换为 JSON 的数据，而 Starlette 的 HTTPException 只接受字符串。[1] ",1,3,3,,新增,runs\fresh-20261214-204316-baseline\FRESH-04.json,runs\fresh-extract-20261214-204845-v2\FRESH-04.json
+FRESH-05,Union 中不同响应类型要按什么顺序排？,具体类型在前,证据不足 已撤下引用无效的结论,误拒,0,响应可以声明为两个或多个类型的 Union，即该响应可以是这些类型中的任意一种。[1] ,0,1,1,未提及具体类型优先。,持平,runs\fresh-20261214-204316-baseline\FRESH-05.json,runs\fresh-extract-20261214-204845-v2\FRESH-05.json
+FRESH-06,get_current_user 示例依赖了谁来取令牌？,oauth2_scheme,OAuth2PasswordBearer.tokenUrl[1] ,排序缺失,0,"get_current_user 使用创建的（伪）工具函数，该函数接收 str 类型的令牌，并返回 Pydantic 的 User 模型：[1]
+get_current_user 使用 oauth2_scheme 作为依赖项。[2] ",1,2,2,,新增,runs\fresh-20261214-204316-baseline\FRESH-06.json,runs\fresh-extract-20261214-204845-v2\FRESH-06.json
+FRESH-07,为什么中间件示例用 time.perf_counter() 取代 time.time()？,更精确,time.perf_counter() 更精确[1] ,通过,1,这里我们使用 time.perf_counter() 而不是 time.time()，因为在这类场景中它可能更精确。🤓[1] ,1,1,1,,持平,runs\fresh-20261214-204316-baseline\FRESH-07.json,runs\fresh-extract-20261214-204845-v2\FRESH-07.json
+FRESH-08,RequestValidationError 能拿到校验失败时收到的请求体吗？,能，通过 body,能拿到校验失败时收到的请求体[2] ,回答或引文错误,0,RequestValidationError 包含其接收到的带有无效数据的请求体 body。[1] ,1,1,1,,新增,runs\fresh-20261214-204316-baseline\FRESH-08.json,runs\fresh-extract-20261214-204845-v2\FRESH-08.json
+FRESH-09,后台要跑的任务函数必须写成异步函数吗？,普通和异步函数都行,证据不足 已撤下引用无效的结论,误拒,0,"创建要作为后台任务运行的函数。[1]
+在这种情况下，任务函数将写入一个文件（模拟发送电子邮件）。[1] ",0,2,2,只给出了后台任务示例，遗漏同步与异步均可。,持平,runs\fresh-20261214-204316-baseline\FRESH-09.json,runs\fresh-extract-20261214-204845-v2\FRESH-09.json
+FRESH-10,普通同步接口能不能注入一个异步依赖项？,可以,普通同步接口不能注入一个异步依赖项[1][2][3] ,回答或引文错误,0,你可以在普通的 def 路径操作函数中声明 async def 的依赖项；也可以在异步的 async def 路径操作函数中声明普通的 def 依赖项，等等。[1] ,1,2,2,,新增,runs\fresh-20261214-204316-baseline\FRESH-10.json,runs\fresh-extract-20261214-204845-v2\FRESH-10.json
+FRESH-11,同一个接口有时返回汽车有时返回飞机，怎样表示两种可能的响应模型？,用 Union 声明多种可能,response_model 参数中声明输出模型[2] ,召回缺失,0,"你可以通过为路径操作函数的返回类型添加注解来声明用于响应的类型。
+和为输入数据在函数参数里做类型注解的方式相同，你可以使用 Pydantic 模型、list、dict、以及整数、布尔值等标量类型。[1] ",0,2,2,列出了类型却未指出 Union。,持平,runs\fresh-20261214-204316-baseline\FRESH-11.json,runs\fresh-extract-20261214-204845-v2\FRESH-11.json
+FRESH-12,教程里说的路径操作中的操作指的是什么？,HTTP 方法,证据不足 已撤下引用无效的结论,误拒,0,这里的「操作」指的是一种 HTTP「方法」。[1] ,1,1,1,,新增,runs\fresh-20261214-204316-baseline\FRESH-12.json,runs\fresh-extract-20261214-204845-v2\FRESH-12.json
+FRESH-13,我希望传入的查询字符串符合某个正则表达式，怎么指定？,用 pattern,从Query参数中添加正则表达式[1] ,回答或引文错误,0,"查询参数值以字符串形式传入，没有内置的 None 表示方式。发送 ?q=None 或 ?q=null 分别传入的是字符串 ""None"" 和 ""null""。发送 ?q= 传入的是空字符串，在此示例中无法通过 min_length=3 校验。[1]
+你可以定义一个参数必须匹配的 正则表达式 pattern：[2] ",1,4,4,,新增,runs\fresh-20261214-204316-baseline\FRESH-13.json,runs\fresh-extract-20261214-204845-v2\FRESH-13.json
+FRESH-14,接口返回值漏掉了应有字段，响应校验没过时，算谁的错误？,应用错误，服务端报错,证据不足 已撤下引用无效的结论,误拒,0,无论路径装饰器依赖项是否返回值，路径操作都不会使用这些值。[1] ,0,0,1,误引装饰器依赖的返回值。,持平,runs\fresh-20261214-204316-baseline\FRESH-14.json,runs\fresh-extract-20261214-204845-v2\FRESH-14.json
+FRESH-15,下载文件的响应会自动附带哪些关于长度、修改时间和标识的头？,Content-Length、Last-Modified、ETag,证据不足 已撤下引用无效的结论,误拒,0,"FastAPI（实际上是 Starlette）将自动包含 Content-Length 的头。它还将包含一个基于 media_type 的 Content-Type 头，并为文本类型附加一个字符集。[1]
+文件响应将包含适当的 Content-Length、Last-Modified 和 ETag 响应头。[2] ",1,5,5,,新增,runs\fresh-20261214-204316-baseline\FRESH-15.json,runs\fresh-extract-20261214-204845-v2\FRESH-15.json
+FRESH-16,UploadFile 上哪里看原始文件名？哪个属性给出媒体类型？,filename / content_type,filename[1] media_type,回答不完整,0,"UploadFile 的属性如下：
+filename：上传的原始文件名字符串（str），例如 myimage.jpg。[1]
+media_type - 给出媒体类型的字符串。如果未设置，则文件名或路径将用于推断媒体类型。[2] ",0,1,2,把上传属性与文件响应参数混淆。,持平,runs\fresh-20261214-204316-baseline\FRESH-16.json,runs\fresh-extract-20261214-204845-v2\FRESH-16.json
+FRESH-17,跨域想按正则匹配源，用什么选项？默认允许哪些 HTTP 方法？,allow_origin_regex / 默认 GET,"allow_origin_regex - 一个正则表达式字符串，匹配的源允许跨域请求。[1]
+allow_methods - 一个允许跨域请求的 HTTP 方法列表。默认为 ['GET']。[1] ",通过,1,"也可以使用 ""*""（一个「通配符」）声明这个列表，表示全部都是允许的。[1]
+allow_methods - 一个允许跨域请求的 HTTP 方法列表。默认为 ['GET']。你可以使用 ['*'] 来允许所有标准方法。[2] ",0,3,3,漏答正则来源配置，通配符不能回答该要点。,退化,runs\fresh-20261214-204316-baseline\FRESH-17.json,runs\fresh-extract-20261214-204845-v2\FRESH-17.json
+FRESH-18,自定义异常处理器用哪个装饰器注册？处理器接收什么？,app.exception_handler / Request 和异常,要覆盖它，导入 RequestValidationError，并用 @app.exception_handler(RequestValidationError) 装饰你的异常处理器。[1] ,回答或引文错误,0,"要覆盖它，导入 RequestValidationError，并用 @app.exception_handler(RequestValidationError) 装饰你的异常处理器。[1]
+异常处理器会接收 Request 和该异常。[1] ",1,2,2,,新增,runs\fresh-20261214-204316-baseline\FRESH-18.json,runs\fresh-extract-20261214-204845-v2\FRESH-18.json
+FRESH-19,标签元数据里哪个字段必须填写？标签描述能用 Markdown 吗？,name / 能,"name 必填[1][2]
+Markdown 可以[2] ",通过,1,"每个字典可以包含：
+name（必填）：一个 str，与在你的路径操作和 APIRouter 的 tags 参数中使用的标签名相同。[1]
+description：一个 str，该标签的简短描述。可以使用 Markdown，并会显示在文档 UI 中。[1] ",1,3,3,,持平,runs\fresh-20261214-204316-baseline\FRESH-19.json,runs\fresh-extract-20261214-204845-v2\FRESH-19.json
+FRESH-20,不需共享内存的重型后台计算可考虑什么工具？它通常还需要什么队列管理器？,Celery / RabbitMQ 或 Redis 等,Celery[1] ,回答或引文错误,0,"如果你需要执行繁重的后台计算，并且不一定需要由同一进程运行（例如，你不需要共享内存、变量等），那么使用其他更大的工具（如 Celery）可能更好。[1]
+它们往往需要更复杂的配置，即消息/作业队列管理器，如RabbitMQ或Redis，但它们允许你在多个进程中运行后台任务，甚至是在多个服务器中。[1] ",1,3,3,,新增,runs\fresh-20261214-204316-baseline\FRESH-20.json,runs\fresh-extract-20261214-204845-v2\FRESH-20.json
+FRESH-21,我们项目本周上传失败的文件有几个？,需要现场日志或配置,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\fresh-20261214-204316-baseline\FRESH-21.json,runs\fresh-extract-20261214-204845-v2\FRESH-21.json
+FRESH-22,上个月实际最慢的接口是哪一个？,需要现场日志或配置,上个月实际最慢的接口是哪个[3] ,库外拒答,0,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,新增,runs\fresh-20261214-204316-baseline\FRESH-22.json,runs\fresh-extract-20261214-204845-v2\FRESH-22.json
+FRESH-23,今天系统收到多少个跨域预检请求？,需要现场日志或配置,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\fresh-20261214-204316-baseline\FRESH-23.json,runs\fresh-extract-20261214-204845-v2\FRESH-23.json
+FRESH-24,公司网关当前缓存的是哪份接口文档？,需要现场日志或配置,证据不足 已撤下引用无效的结论,库外拒答,0,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,新增,runs\fresh-20261214-204316-baseline\FRESH-24.json,runs\fresh-extract-20261214-204845-v2\FRESH-24.json
+FRESH-25,昨天真实的消息队列积压量是多少？,需要现场日志或配置,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,通过,1,证据不足 官方教程无法确定你们的现场值，请提供对应的部署配置、业务记录或该时段的监控日志。,1,0,0,,持平,runs\fresh-20261214-204316-baseline\FRESH-25.json,runs\fresh-extract-20261214-204845-v2\FRESH-25.json
